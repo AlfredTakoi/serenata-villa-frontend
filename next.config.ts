@@ -1,15 +1,20 @@
 import type { NextConfig } from "next";
 
 const isProd = process.env.NODE_ENV === 'production';
-const isExport = isProd && process.env.NEXT_EXPORT === 'true';
+const isVercel = process.env.VERCEL === '1';
+const isExport = isProd && !isVercel && process.env.NEXT_EXPORT === 'true';
 const backendBaseUrl = (
   process.env.SIPKK_BACKEND_BASE_URL ||
   'https://alfredtakoi.net/villa-admin'
 ).replace(/\/+$/, '');
 
-// Development: http://localhost:3000 (root)
-// Production: /villa (subfolder for cPanel hosting)
-const basePath = isProd ? (process.env.NEXT_PUBLIC_BASE_PATH || '/villa') : '';
+// Development / Vercel: root ('')
+// cPanel static export: subfolder ('/villa') jika NEXT_PUBLIC_BASE_PATH di-set
+const basePath = isVercel
+  ? ''
+  : isProd
+    ? (process.env.NEXT_PUBLIC_BASE_PATH || '')
+    : '';
 
 const nextConfig: NextConfig = {
   ...(isExport ? { output: 'export' } : {}),
