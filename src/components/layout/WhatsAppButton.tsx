@@ -9,7 +9,7 @@ export default function WhatsAppButton() {
 
   const rawPhone = (villa.phone || '').replace(/[^0-9]/g, '');
   const phone = rawPhone.startsWith('0') ? '62' + rawPhone.slice(1) : (rawPhone || process.env.NEXT_PUBLIC_ADMIN_PHONE || '6283865079814');
-  const defaultText = encodeURIComponent(`Halo ${villa.name || 'Villa Casa Anandefa'}, saya tertarik untuk menanyakan ketersediaan dan reservasi villa.`);
+  const defaultText = encodeURIComponent(`Halo ${villa.name || 'Villa Serenata'}, saya tertarik untuk menanyakan ketersediaan dan reservasi villa.`);
   const waUrl = `https://wa.me/${phone}?text=${defaultText}`;
 
   return (

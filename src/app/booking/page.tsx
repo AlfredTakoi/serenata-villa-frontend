@@ -640,7 +640,7 @@ function BookingPaymentContent() {
         </h1>
         <p className="text-sm text-charcoal-800/70 font-light">
           {isConfirmed
-            ? `Terima kasih, pembayaran Anda telah berhasil kami terima. Sampai jumpa di ${villa.name || 'Villa Casa Anandefa'}!`
+            ? `Terima kasih, pembayaran Anda telah berhasil kami terima. Sampai jumpa di ${villa.name || 'Villa Serenata'}!`
             : isExpired
             ? 'Batas waktu upload pembayaran untuk reservasi ini telah habis. Reservasi otomatis dibatalkan dan tanggal di kalender telah dibuka kembali untuk pemesanan lain.'
             : isCancelled || isRejected
@@ -820,7 +820,7 @@ function BookingPaymentContent() {
             <div className="bg-white p-6 sm:p-8 rounded-3xl border border-sand-300 shadow-sm space-y-6">
               <h3 className="font-serif text-lg font-bold text-charcoal-900 flex items-center gap-2 border-b border-sand-200 pb-3">
                 <Building2 className="w-5 h-5 text-gold-500" />
-                Rekening Resmi {villa.name || 'Villa Casa Anandefa'}
+                Rekening Resmi {villa.name || 'Villa Serenata'}
               </h3>
 
               <p className="text-xs text-charcoal-800/70 leading-relaxed font-light">
@@ -871,7 +871,7 @@ function BookingPaymentContent() {
                   <div className="p-4 bg-sand-50 rounded-2xl border border-sand-300">
                     <div className="flex justify-between items-center">
                       <span className="font-bold text-sm">BCA (Bank Central Asia)</span>
-                      <span className="text-xs text-muted">a.n {villa.name ? villa.name.toUpperCase() : 'VILLA CASA ANANDEFA'}</span>
+                      <span className="text-xs text-muted">a.n {villa.name ? villa.name.toUpperCase() : 'Villa Serenata'}</span>
                     </div>
                     <div className="font-mono text-lg font-bold text-charcoal-900 mt-2">
                       8420-192-881
@@ -985,7 +985,7 @@ function BookingPaymentContent() {
                   <div>
                     <h4 className="font-bold text-emerald-900 text-base">Bukti Transfer Berhasil Dikirim!</h4>
                     <p className="text-xs text-emerald-800/80 mt-1 leading-relaxed">
-                      Tim reservasi {villa.name || 'Villa Casa Anandefa'} sedang memeriksa transfer Anda. Status konfirmasi dan invoice resmi akan otomatis dikirimkan ke WhatsApp pemesan.
+                      Tim reservasi {villa.name || 'Villa Serenata'} sedang memeriksa transfer Anda. Status konfirmasi dan invoice resmi akan otomatis dikirimkan ke WhatsApp pemesan.
                     </p>
                   </div>
 

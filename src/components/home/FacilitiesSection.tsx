@@ -1,7 +1,9 @@
 'use client';
 
-import React from 'react';
+import React, { useState, useEffect } from 'react';
+import { ChevronRight, ChevronLeft } from 'lucide-react';
 import { useVilla } from '@/context/VillaContext';
+import { resolveMediaUrl } from '@/lib/utils/api';
 
 interface FacilityDisplayItem {
   iconClass: string;
@@ -11,124 +13,176 @@ interface FacilityDisplayItem {
 
 const defaultFacilitiesList: FacilityDisplayItem[] = [
   {
-    iconClass: 'ph-duotone ph-cooking-pot',
-    title: 'Peralatan Makan Premium',
-    desc: 'Peralatan makan lengkap disediakan untuk kenyamanan seluruh tamu.',
-  },
-  {
-    iconClass: 'ph-duotone ph-snowflake',
-    title: 'Kulkas & Dispenser Air',
-    desc: 'Dilengkapi kulkas besar dan dispenser dengan dua galon air mineral gratis.',
-  },
-  {
-    iconClass: 'ph-duotone ph-cooking-pot',
-    title: 'Microwave & Peralatan Dapur',
-    desc: 'Tersedia microwave, rice cooker, ketel listrik, dan blender untuk kebutuhan memasak Anda.',
-  },
-  {
-    iconClass: 'ph-duotone ph-bed',
-    title: 'Linen Bersih & Segar',
-    desc: 'Sprei, selimut, dan sarung bantal selalu diganti baru untuk setiap tamu.',
-  },
-  {
-    iconClass: 'ph-duotone ph-armchair',
-    title: 'Sofa Bersih & Higienis',
-    desc: 'Sofa dibersihkan secara rutin untuk menjaga kebersihan dan kenyamanan.',
+    iconClass: 'ph-duotone ph-swimming-pool',
+    title: 'Kolam Renang Privat',
+    desc: 'Kolam renang pribadi eksklusif untuk kenyamanan seluruh tamu tanpa berbagi dengan tamu lain.',
   },
   {
     iconClass: 'ph-duotone ph-bed',
     title: 'Gratis 10 Extra Bed',
-    desc: 'Termasuk sprei, selimut, dan sarung bantal tanpa biaya tambahan.',
-  },
-  {
-    iconClass: 'ph-duotone ph-baby',
-    title: 'Ramah Anak',
-    desc: 'Area aman dan nyaman untuk anak-anak bermain dan bersenang-senang.',
-  },
-  {
-    iconClass: 'ph-duotone ph-first-aid',
-    title: 'Ramah Lansia',
-    desc: 'Desain vila memudahkan akses dan memberikan kenyamanan bagi tamu lansia.',
-  },
-  {
-    iconClass: 'ph-duotone ph-bathtub',
-    title: 'Kamar Mandi Estetis',
-    desc: 'Kamar mandi bersih dan modern dilengkapi dengan water heater.',
+    desc: 'Termasuk sprei, selimut, dan sarung bantal bersih yang selalu diganti baru untuk setiap tamu.',
   },
   {
     iconClass: 'ph-duotone ph-television',
     title: 'Hiburan Lengkap',
-    desc: 'Nikmati Smart TV, Wi-Fi berkecepatan tinggi, dan set karaoke untuk momen seru bersama keluarga.',
+    desc: 'Smart TV, Wi-Fi berkecepatan tinggi, serta set karaoke untuk momen seru bersama keluarga.',
   },
   {
-    iconClass: 'ph-duotone ph-map-pin',
-    title: 'Akses Mudah',
-    desc: 'Lokasi strategis dengan akses mudah via jalur utama maupun jalur alternatif.',
+    iconClass: 'ph-duotone ph-cooking-pot',
+    title: 'Dapur & Peralatan',
+    desc: 'Microwave, kulkas besar, dispenser air mineral, rice cooker, dan peralatan makan lengkap.',
   },
   {
     iconClass: 'ph-duotone ph-car',
-    title: 'Parkir Max 6 Mobil',
-    desc: 'Area parkir luas yang dapat menampung hingga 6 mobil dengan aman.',
-  },
-  {
-    iconClass: 'ph-duotone ph-swimming-pool',
-    title: 'Kolam Renang Privat',
-    desc: 'Kolam renang pribadi yang eksklusif untuk kenyamanan tamu.',
-  },
-  {
-    iconClass: 'ph-duotone ph-tree-palm',
-    title: 'Dekat Taman Safari',
-    desc: 'Berlokasi hanya 1 km dari Taman Safari Indonesia untuk kemudahan rekreasi.',
-  },
-  {
-    iconClass: 'ph-duotone ph-game-controller',
-    title: 'Billiard & Playroom',
-    desc: 'Meja billiard dan ruang bermain lengkap untuk hiburan keluarga.',
+    title: 'Parkir Luas',
+    desc: 'Area parkir luas dan aman yang dapat menampung hingga 6 mobil di dalam area villa.',
   },
 ];
 
 export default function FacilitiesSection() {
-  const { villa, facilities: apiFacilities } = useVilla();
+  const { villa, facilities: apiFacilities, images } = useVilla();
+  const [activeIndex, setActiveIndex] = useState(0);
+  const [cardsPerView, setCardsPerView] = useState(4);
 
   const displayList: FacilityDisplayItem[] = (apiFacilities && apiFacilities.length > 0)
     ? apiFacilities.map((f) => ({
         iconClass: f.icon || 'ph-duotone ph-sparkles',
         title: f.name,
-        desc: f.description || '',
+        desc: f.description || `Fasilitas unggulan tersedia eksklusif di ${villa.name || 'Villa Serenata'}.`,
       }))
     : defaultFacilitiesList;
 
+  const bgPool = images && images.length > 0
+    ? images.map((img) => resolveMediaUrl(img.url))
+    : [resolveMediaUrl(villa.cover_image_url, '/uploads/villa/villa_1789991329_799.webp')];
+
+  useEffect(() => {
+    const updateCardsPerView = () => {
+      if (window.innerWidth < 640) setCardsPerView(1);
+      else if (window.innerWidth < 1024) setCardsPerView(2);
+      else setCardsPerView(4);
+    };
+    updateCardsPerView();
+    window.addEventListener('resize', updateCardsPerView);
+    return () => window.removeEventListener('resize', updateCardsPerView);
+  }, []);
+
+  const maxIndex = Math.max(0, displayList.length - cardsPerView);
+  const clampedIndex = Math.min(activeIndex, maxIndex);
+
+  useEffect(() => {
+    if (maxIndex <= 0) return;
+    const timer = setInterval(() => {
+      setActiveIndex((prev) => (prev >= maxIndex ? 0 : prev + 1));
+    }, 5000);
+    return () => clearInterval(timer);
+  }, [maxIndex]);
+
+  const handleOpenBooking = () => {
+    if (typeof window !== 'undefined') {
+      window.dispatchEvent(new CustomEvent('open-online-booking-modal'));
+    }
+  };
+
+  const totalDots = maxIndex + 1;
+
   return (
-    <section id="facilities" className="py-24 bg-sand-50 relative">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="text-center max-w-3xl mx-auto mb-16">
-          <h2 className="font-serif text-3xl sm:text-4xl lg:text-5xl font-bold text-charcoal-900 mt-4 mb-4">
-            Kenyamanan Maksimal di {villa.name || 'Villa Casa Anandefa'}
-          </h2>
-          <p className="text-charcoal-800/70 text-sm sm:text-base font-light">
-            Rasakan kenyamanan maksimal di vila eksklusif kami yang terletak di sejuknya dataran tinggi Puncak, Bogor. Kami menyediakan beragam fasilitas premium yang dirancang untuk melengkapi liburan keluarga Anda, mulai dari perlengkapan dapur modern hingga hiburan keluarga.
-          </p>
-        </div>
-
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
-          {displayList.map((item, idx) => (
+    <section id="facilities" className="py-20 bg-white text-[#18191B] relative overflow-hidden">
+      <div className="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8">
+        {/* Slider Viewport */}
+        <div className="relative">
+          <div className="overflow-hidden">
             <div
-              key={idx}
-              className="bg-white p-7 rounded-3xl border border-sand-300 shadow-sm hover:shadow-luxury hover:-translate-y-1 transition-all duration-300"
+              className="flex transition-transform duration-700 ease-out"
+              style={{
+                transform: `translateX(-${(clampedIndex * 100) / cardsPerView}%)`,
+              }}
             >
-              <div className="w-12 h-12 rounded-2xl bg-gold-50 border border-gold-200/50 flex items-center justify-center text-gold-600 mb-5">
-                <i className={`${item.iconClass || 'ph-duotone ph-sparkles'} text-2xl leading-none`} />
-              </div>
+              {displayList.map((item, idx) => {
+                const cardBg = bgPool[idx % bgPool.length];
+                return (
+                  <div
+                    key={idx}
+                    className="flex-shrink-0 px-2.5"
+                    style={{ width: `${100 / cardsPerView}%` }}
+                  >
+                    <div className="group relative min-h-[260px] sm:min-h-[280px] overflow-hidden bg-[#18191B] flex flex-col justify-center p-7 sm:p-8 shadow-md">
+                      {/* Background Photo */}
+                      <img
+                        src={cardBg}
+                        alt={item.title}
+                        className="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
+                      />
+                      {/* Dark Translucent Overlay matching screenshot */}
+                      <div className="absolute inset-0 bg-[#18191B]/65 group-hover:bg-[#18191B]/75 transition-colors duration-300" />
 
-              <h3 className="font-serif text-lg font-bold text-charcoal-900 mb-2">
-                {item.title}
-              </h3>
-              <p className="text-xs sm:text-sm text-charcoal-800/70 leading-relaxed font-light">
-                {item.desc}
-              </p>
+                      {/* Content + Button grouped closely together */}
+                      <div className="relative z-10 space-y-3">
+                        <h3 className="font-sans text-lg sm:text-xl font-semibold text-white leading-snug">
+                          {item.title}
+                        </h3>
+                        <p className="text-xs sm:text-[13px] text-white/85 leading-relaxed font-light line-clamp-5">
+                          {item.desc}
+                        </p>
+                        <div className="pt-3">
+                          <button
+                            type="button"
+                            onClick={handleOpenBooking}
+                            className="w-full py-2.5 px-4 border border-white/40 hover:border-[#BF9156] hover:bg-[#BF9156] text-white text-[10px] sm:text-[11px] font-semibold uppercase tracking-[0.2em] flex items-center justify-center gap-1.5 transition-all cursor-pointer"
+                          >
+                            <span>RESERVASI</span>
+                            <ChevronRight className="w-3.5 h-3.5 text-[#BF9156] group-hover:text-white transition-colors" />
+                          </button>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                );
+              })}
             </div>
-          ))}
+          </div>
+
+          {/* Prev / Next subtle arrows on hover for desktop */}
+          {maxIndex > 0 && (
+            <>
+              <button
+                type="button"
+                onClick={() => setActiveIndex((prev) => (prev <= 0 ? maxIndex : prev - 1))}
+                aria-label="Sebelumnya"
+                className="hidden md:flex absolute -left-2 top-1/2 -translate-y-1/2 z-20 w-9 h-9 bg-[#18191B]/80 hover:bg-[#BF9156] text-white items-center justify-center transition-colors cursor-pointer"
+              >
+                <ChevronLeft className="w-4 h-4" />
+              </button>
+              <button
+                type="button"
+                onClick={() => setActiveIndex((prev) => (prev >= maxIndex ? 0 : prev + 1))}
+                aria-label="Berikutnya"
+                className="hidden md:flex absolute -right-2 top-1/2 -translate-y-1/2 z-20 w-9 h-9 bg-[#18191B]/80 hover:bg-[#BF9156] text-white items-center justify-center transition-colors cursor-pointer"
+              >
+                <ChevronRight className="w-4 h-4" />
+              </button>
+            </>
+          )}
         </div>
+
+        {/* Pagination Dots Centered Below (Exact match to screenshot) */}
+        {totalDots > 1 && (
+          <div className="flex items-center justify-center gap-2.5 mt-8">
+            {Array.from({ length: totalDots }).map((_, dotIdx) => (
+              <button
+                key={dotIdx}
+                type="button"
+                onClick={() => setActiveIndex(dotIdx)}
+                aria-label={`Slide ${dotIdx + 1}`}
+                className={`w-1.5 h-1.5 rounded-full transition-all cursor-pointer ${
+                  clampedIndex === dotIdx
+                    ? 'bg-[#BF9156] scale-125'
+                    : 'bg-gray-300 hover:bg-gray-400'
+                }`}
+              />
+            ))}
+          </div>
+        )}
       </div>
     </section>
   );

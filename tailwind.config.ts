@@ -10,16 +10,24 @@ const config: Config = {
     extend: {
       colors: {
         gold: {
-          50: '#FBF9F5',
-          100: '#F5F0E6',
-          200: '#EBDDC7',
-          300: '#DEC5A3',
-          400: '#CFA87D',
-          500: '#C5A880', // Signature gold
-          600: '#A98758',
-          700: '#8A693C',
-          800: '#6C5029',
-          900: '#4D3617',
+          50: '#FAF7F2',
+          100: '#F2EBE0',
+          200: '#E4D4BE',
+          300: '#D4BC9A',
+          400: '#BF9156', // Archi Brown/Bronze matching Villa Serenata logo
+          500: '#B5864C',
+          600: '#9A6F3B',
+          700: '#7C572D',
+          800: '#5E4121',
+          900: '#422D16',
+        },
+        archi: {
+          bg: '#18191B',
+          dark: '#111214',
+          card: '#202225',
+          border: '#2A2D32',
+          muted: '#9CA3AF',
+          accent: '#BF9156',
         },
         sand: {
           50: '#FDFBF7',
@@ -41,8 +49,8 @@ const config: Config = {
         },
       },
       fontFamily: {
-        serif: ["var(--font-playfair)", "Georgia", "serif"],
-        sans: ["var(--font-outfit)", "Inter", "sans-serif"],
+        serif: ["var(--font-poppins)", "Poppins", "sans-serif"],
+        sans: ["var(--font-poppins)", "Poppins", "sans-serif"],
       },
       boxShadow: {
         'luxury': '0 20px 40px -15px rgba(0, 0, 0, 0.08), 0 0 1px 1px rgba(0, 0, 0, 0.04)',

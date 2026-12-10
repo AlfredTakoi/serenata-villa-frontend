@@ -19,7 +19,7 @@ export default function NotFound() {
             Sanctuary Tidak Ditemukan
           </h2>
           <p className="text-charcoal-600 text-sm leading-relaxed">
-            Halaman yang Anda tuju tidak tersedia atau telah dipindahkan. Silakan kembali ke beranda untuk menjelajahi keindahan Villa Casa Anandefa.
+            Halaman yang Anda tuju tidak tersedia atau telah dipindahkan. Silakan kembali ke beranda untuk menjelajahi keindahan Villa Serenata.
           </p>
         </div>
 

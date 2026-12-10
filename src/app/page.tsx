@@ -8,19 +8,31 @@ import GallerySection from '@/components/home/GallerySection';
 import FacilitiesSection from '@/components/home/FacilitiesSection';
 import PricingRatesSection from '@/components/home/PricingRatesSection';
 import LocationSection from '@/components/home/LocationSection';
+import { ScrollReveal, BackToTop } from '@/components/ui/ScrollReveal';
 
 export default function HomePage() {
   return (
-    <main className="min-h-screen bg-sand-50">
+    <main className="min-h-screen bg-[#18191B] text-white">
       <Navbar />
       <HeroSection />
-      <AboutSection />
-      <GallerySection />
-      <FacilitiesSection />
-      <PricingRatesSection />
-      <LocationSection />
+      <ScrollReveal>
+        <AboutSection />
+      </ScrollReveal>
+      <ScrollReveal>
+        <FacilitiesSection />
+      </ScrollReveal>
+      <ScrollReveal>
+        <GallerySection />
+      </ScrollReveal>
+      <ScrollReveal>
+        <PricingRatesSection />
+      </ScrollReveal>
+      <ScrollReveal>
+        <LocationSection />
+      </ScrollReveal>
       <Footer />
       <WhatsAppButton />
+      <BackToTop />
     </main>
   );
 }

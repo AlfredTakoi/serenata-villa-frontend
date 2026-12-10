@@ -14,28 +14,28 @@ export default function Footer() {
 
 
   return (
-    <footer className="bg-charcoal-950 text-white/80 pt-20 pb-10 border-t mt-20 border-white/10">
+    <footer className="bg-[#111214] text-white/80 pt-20 pb-10 border-t border-[#2A2D32]">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 mb-16">
           {/* Brand Col */}
           <div className="space-y-4">
             <div className="flex items-center gap-3">
-              <div className="w-12 h-12 flex items-center justify-center overflow-hidden">
+              <div className="w-11 h-11 flex items-center justify-center overflow-hidden">
                 <img
                   src={resolveMediaUrl(villa.logo_url)}
-                  alt={villa.system_title || villa.name || 'Casa Anandefa'}
+                  alt={villa.system_title || villa.name || 'Villa Serenata'}
                   onError={(e) => {
                     e.currentTarget.src = resolveMediaUrl('/villa-logo.png');
                   }}
                   className="w-full h-full object-contain"
                 />
               </div>
-              <span className="font-serif text-2xl font-bold tracking-widest text-white uppercase">
-                {villa.system_title || villa.name || 'Casa Anandefa'}
+              <span className="font-sans text-lg font-semibold tracking-[0.22em] text-white uppercase">
+                {villa.system_title || villa.name || 'Villa Serenata'}
               </span>
             </div>
-            <p className="text-sm text-white/60 leading-relaxed">
-              {villa.short_description || 'Sewa villa kawasan Puncak dengan panorama alam memukau, kolam renang pribadi, fasilitas lengkap, dan akses mudah dekat Taman Safari Bogor.'}
+            <p className="text-xs sm:text-sm text-white/60 leading-relaxed font-light">
+              {villa.short_description || 'Serenata Villa merupakan villa premium yang indah, nyaman dan hangat yang didesain dari hati dan penuh cinta.'}
             </p>
             {socialLinks && socialLinks.length > 0 && (
               <div className="pt-3 flex flex-wrap items-center gap-2.5">
@@ -79,7 +79,7 @@ export default function Footer() {
                       href={href}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="w-9 h-9 rounded-full bg-white/5 hover:bg-gold-500 text-white/70 hover:text-charcoal-950 border border-white/10 hover:border-gold-400 flex items-center justify-center transition-all duration-200 hover:scale-110 shadow-sm"
+                      className="w-9 h-9 bg-white/5 hover:bg-[#BF9156] text-white/70 hover:text-white border border-white/10 hover:border-[#BF9156] flex items-center justify-center transition-all duration-200 shadow-sm"
                       title={item.platform ? item.platform.charAt(0).toUpperCase() + item.platform.slice(1) : 'Link'}
                       aria-label={item.platform}
                     >
@@ -99,7 +99,7 @@ export default function Footer() {
             <ul className="space-y-2.5 text-sm">
               <li>
                 <Link href="/#about" className="hover:text-gold-400 transition-colors">
-                  Tentang {villa.name || 'Villa Casa Anandefa'}
+                  Tentang {villa.name || 'Villa Serenata'}
                 </Link>
               </li>
               <li>
@@ -176,18 +176,18 @@ export default function Footer() {
             <ul className="space-y-3 text-sm text-white/70">
               <li className="flex items-start gap-2.5">
                 <MapPin className="w-4 h-4 text-gold-400 mt-1 flex-shrink-0" />
-                <span>{villa.address || 'Jl. Taman Safari, Cisarua, Puncak, Kabupaten Bogor, Jawa Barat 16750'}</span>
+                <span>{villa.address || 'Jl. Siliwangi Kp. Pasir Madin No.8, RT.001/RW.004, Cisarua, Kabupaten Bogor, Jawa Barat 16750'}</span>
               </li>
               <li className="flex items-center gap-2.5">
                 <Phone className="w-4 h-4 text-gold-400 flex-shrink-0" />
                 <a href={`https://wa.me/${cleanPhone}`} target="_blank" rel="noopener noreferrer" className="hover:text-white">
-                  {villa.phone || '+62 816-4819-298'}
+                  {villa.phone || '0813-8266-7801'}
                 </a>
               </li>
               <li className="flex items-center gap-2.5">
                 <Mail className="w-4 h-4 text-gold-400 flex-shrink-0" />
-                <a href={`mailto:${villa.email || 'reservasi@casaanandefa.com'}`} className="hover:text-white">
-                  {villa.email || 'reservasi@casaanandefa.com'}
+                <a href={`mailto:${villa.email || 'reservasi@villaserenata.com'}`} className="hover:text-white">
+                  {villa.email || 'reservasi@villaserenata.com'}
                 </a>
               </li>
             </ul>
@@ -197,7 +197,7 @@ export default function Footer() {
         {/* Bottom Bar */}
         <div className="border-t border-white/10 pt-8 flex flex-col sm:flex-row items-center justify-between text-xs text-white/50 gap-4">
           <div suppressHydrationWarning>
-            {villa.frontend_footer_text || `© ${new Date().getFullYear()} ${villa.name || 'Villa Casa Anandefa'}. All rights reserved.`}
+            {villa.frontend_footer_text || `© ${new Date().getFullYear()} ${villa.name || 'Villa Serenata'}. All rights reserved.`}
           </div>
           <div className="text-white/40 flex items-center gap-2">
             <span>Privasi & Keamanan Terjamin</span>

@@ -605,7 +605,7 @@ export default function OnlineBookingModal({
               Pemesanan Anda Berhasil!
             </h2>
             <p className="text-xs sm:text-sm text-charcoal-800/75 max-w-md mx-auto mb-6 leading-relaxed">
-              Terima kasih telah memesan di <strong>{villa.name || 'Villa Casa Anandefa'}</strong>. Rincian reservasi dan tagihan telah dicatat di sistem serta dikirimkan otomatis ke WhatsApp &amp; Email Anda.
+              Terima kasih telah memesan di <strong>{villa.name || 'Villa Serenata'}</strong>. Rincian reservasi dan tagihan telah dicatat di sistem serta dikirimkan otomatis ke WhatsApp &amp; Email Anda.
             </p>
             <div className="p-4 sm:p-5 bg-sand-50 rounded-2xl border border-sand-300 max-w-sm w-full mx-auto mb-5 shadow-sm">
               <div className="text-[11px] text-charcoal-800/60 uppercase tracking-wider font-semibold mb-1">
@@ -721,7 +721,7 @@ export default function OnlineBookingModal({
               {/* Header Title (Bahasa Indonesia) */}
               <div className="text-center mb-3 sm:mb-4">
                 <span className="text-[10px] sm:text-[11px] tracking-[0.25em] text-gold-600 uppercase font-sans font-bold block mb-0.5">
-                  Villa Casa Anandefa &bull; Puncak Bogor
+                  Villa Serenata &bull; Puncak Bogor
                 </span>
                 <h2 className="font-serif text-xl sm:text-2xl lg:text-3xl tracking-[0.18em] font-semibold text-charcoal-900 uppercase">
                   RESERVASI ONLINE
@@ -872,7 +872,7 @@ export default function OnlineBookingModal({
           <div className="p-4 sm:p-5 pb-3 sm:pb-3.5 border-b border-white/10 flex items-start justify-between gap-3 bg-charcoal-950 flex-shrink-0 z-20">
             <div>
               <span className="text-[10px] uppercase font-bold tracking-[0.2em] text-gold-400 block mb-0.5">
-                {villa.name || 'Villa Casa Anandefa'} {villa.city ? `• ${villa.city}` : ''}
+                {villa.name || 'Villa Serenata'} {villa.city ? `• ${villa.city}` : ''}
               </span>
               <h3 className="font-serif text-lg sm:text-xl font-bold text-white">
                 Rincian &amp; Kontak Reservasi
@@ -1126,7 +1126,7 @@ export default function OnlineBookingModal({
                   ) : (
                     <ul className="space-y-1.5 pl-3 list-disc text-white/70 text-[10.5px] leading-relaxed">
                       {(villa.booking_instructions ||
-                        'Pembayaran DP sebesar Rp 1.000.000 / malam untuk mengunci tanggal menginap.\nSetelah DP diterima, tanggal langsung kami booked dan invoice resmi dikirimkan paling lambat 1 x 24 jam.\nPembatalan tidak dapat dilakukan (non-refundable), namun boleh reschedule maksimal 1x (diinformasikan maksimal 10 hari sebelumnya / H-10).\nBantuan & info ketersediaan: 0813-8266-7801 / 0816-4819-298.'
+                        'Setelah pilih tanggal tersedia, isi form pemesanan dan lakukan pembayaran DP IDR 1.000.000 / malam.\nTransfer pembayaran HANYA ke rekening BCA 6630616822 a.n. Dewi Pertimah.\nPelunasan paling lambat H-3 tanggal kedatangan.\nInfo ketersediaan & pemesanan: 0813-8266-7801 (Dewi).'
                       )
                         .split('\n')
                         .map((p) => p.trim().replace(/^[-•*]\s*/, ''))

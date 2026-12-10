@@ -15,7 +15,7 @@ export function getBackendBaseUrl(): string {
       return 'https://alfredtakoi.net/villa-admin';
     }
     if (host === 'localhost' || host === '127.0.0.1' || host.startsWith('192.168.')) {
-      return 'http://localhost/booking-app';
+      return (process.env.NEXT_PUBLIC_SIPKK_BACKEND_BASE_URL || 'http://localhost/booking-app-serenata-villa').replace(/\/+$/, '');
     }
   }
 

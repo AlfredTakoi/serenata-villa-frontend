@@ -85,52 +85,58 @@ export default function Navbar() {
       <header
         className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
           isScrolled || mobileMenuOpen
-            ? 'bg-charcoal-900/95 backdrop-blur-md py-3 shadow-luxury border-b border-white/10'
-            : 'bg-gradient-to-b from-charcoal-950/80 via-charcoal-950/40 to-transparent py-5'
+            ? 'bg-[#18191B]/95 backdrop-blur-md py-3.5 shadow-2xl border-b border-[#2A2D32]'
+            : 'bg-gradient-to-b from-[#111214]/90 via-[#111214]/50 to-transparent py-5'
         }`}
       >
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between">
           {/* Brand Logo */}
           <Link href="/" className="group flex items-center gap-3 text-white text-decoration-none">
-            <div className="w-11 h-11 shadow-md flex items-center justify-center overflow-hidden bg-transparent transition-all">
+            <div className="w-11 h-11 flex items-center justify-center overflow-hidden bg-transparent transition-all">
               <img
                 src={resolveMediaUrl(villa.logo_url)}
-                alt={villa.system_title || villa.name || 'Villa Casa Anandefa'}
+                alt={villa.system_title || villa.name || 'Villa Serenata'}
                 onError={(e) => {
                   e.currentTarget.src = resolveMediaUrl('/villa-logo.png');
                 }}
-                className="w-full h-full object-cover transition-transform duration-300"
+                className="w-full h-full object-contain transition-transform duration-300"
               />
             </div>
             <div>
-              <span className="font-serif text-xl sm:text-2xl font-bold tracking-widest text-white uppercase block leading-none">
-                {villa.system_title || villa.name || 'Casa Anandefa'}
+              <span className="font-sans text-lg sm:text-xl font-semibold tracking-[0.25em] text-white uppercase block leading-none">
+                {villa.system_title || villa.name || 'Villa Serenata'}
               </span>
-              <span className="text-[10px] tracking-[0.25em] text-gold-400/90 uppercase font-sans font-medium block mt-1">
+              <span className="text-[10px] tracking-[0.25em] text-[#BF9156] uppercase font-sans font-medium block mt-1">
                 {villa.city || 'Puncak • Bogor'}
               </span>
             </div>
           </Link>
 
-          {/* Desktop Nav Links */}
-          <nav className="hidden md:flex items-center gap-8 text-sm font-medium tracking-wider uppercase text-white/90">
-            <Link href="/#about" className="hover:text-gold-400 transition-colors">
+          {/* Desktop Nav Links - Archi Architectural Style */}
+          <nav className="hidden md:flex items-center gap-6 text-[11px] font-medium tracking-[0.18em] uppercase text-white/90">
+            <Link href="/#about" className="hover:text-[#BF9156] transition-colors">
               Tentang
             </Link>
-            <Link href="/#gallery" className="hover:text-gold-400 transition-colors">
-              Galeri
-            </Link>
-            <Link href="/#facilities" className="hover:text-gold-400 transition-colors">
+            <Link href="/#facilities" className="hover:text-[#BF9156] transition-colors">
               Fasilitas
             </Link>
-            <Link href="/#location" className="hover:text-gold-400 transition-colors">
+            <Link href="/#gallery" className="hover:text-[#BF9156] transition-colors">
+              Galeri
+            </Link>
+            <Link href="/#pricing" className="hover:text-[#BF9156] transition-colors">
+              Tarif
+            </Link>
+            <Link href="/#location" className="hover:text-[#BF9156] transition-colors">
               Lokasi
+            </Link>
+            <Link href="/blog" className="hover:text-[#BF9156] transition-colors">
+              Blog
             </Link>
             <Link
               href="/cek-booking"
-              className="flex items-center gap-1.5 text-gold-300 hover:text-gold-200 transition-colors font-semibold"
+              className="flex items-center gap-1.5 text-[#BF9156] hover:text-gold-300 transition-colors font-semibold"
             >
-              <Compass className="w-4 h-4" />
+              <Compass className="w-3.5 h-3.5" />
               Cek Reservasi
             </Link>
           </nav>
@@ -141,18 +147,17 @@ export default function Navbar() {
               href={`https://wa.me/${waPhone}`}
               target="_blank"
               rel="noopener noreferrer"
-              className="flex items-center gap-2 text-xs font-semibold text-white/80 hover:text-white transition-colors"
+              className="flex items-center gap-2 text-xs font-semibold text-white/80 hover:text-[#BF9156] transition-colors"
             >
-              <Phone className="w-3.5 h-3.5 text-gold-400" />
-              <span>{displayPhone}</span>
+              <Phone className="w-3.5 h-3.5 text-[#BF9156]" />
             </a>
             <button
               type="button"
               onClick={() => setIsBookingModalOpen(true)}
-              className="inline-flex items-center gap-2 bg-gradient-to-r from-gold-500 to-gold-600 hover:from-gold-400 hover:to-gold-500 text-charcoal-950 px-5 py-2.5 rounded-full text-xs font-bold tracking-wider uppercase shadow-lg shadow-gold-500/20 hover:shadow-gold-500/30 transition-all transform hover:-translate-y-0.5 cursor-pointer"
+              className="inline-flex items-center gap-2 bg-[#BF9156] hover:bg-[#9A6F3B] text-white px-5 py-2.5 rounded-none text-[11px] font-semibold tracking-[0.18em] uppercase transition-all cursor-pointer"
             >
-              <Calendar className="w-4 h-4" />
-              <span>Reservasi Villa</span>
+              <Calendar className="w-3.5 h-3.5" />
+              <span>Reservasi</span>
             </button>
           </div>
 
@@ -187,6 +192,7 @@ export default function Navbar() {
                     { href: '/#gallery', label: 'Galeri Foto' },
                     { href: '/#facilities', label: 'Fasilitas' },
                     { href: '/#location', label: 'Lokasi' },
+                    { href: '/blog', label: 'Blog & Panduan' },
                   ].map((item, idx) => (
                     <motion.div
                       key={item.href}
