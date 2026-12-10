@@ -54,7 +54,7 @@ export default function FacilitiesSection() {
 
   const bgPool = images && images.length > 0
     ? images.map((img) => resolveMediaUrl(img.url))
-    : ['/images/villa/villa_1789991329_799.webp'];
+    : ['/images/villa/serenata_01.webp'];
 
   useEffect(() => {
     const updateCardsPerView = () => {

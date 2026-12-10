@@ -154,10 +154,10 @@ export default function HeroSection() {
       {/* Background Image + Archi Diagonal Geometric Facet Overlay */}
       <div className="absolute inset-0 z-0 overflow-hidden">
         <img
-          src={resolveMediaUrl(villa.cover_image_url, '/images/villa/villa_1789991329_799.webp')}
+          src={resolveMediaUrl(villa.cover_image_url, '/images/villa/serenata_01.webp')}
           alt={`${villa.name || 'Serenata Villa'}`}
           onError={(e) => {
-            e.currentTarget.src = '/images/villa/villa_1789991329_799.webp';
+            e.currentTarget.src = '/images/villa/serenata_01.webp';
           }}
           className="w-full h-full object-cover object-center scale-105"
         />

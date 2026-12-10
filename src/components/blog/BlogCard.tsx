@@ -12,7 +12,7 @@ interface BlogCardProps {
 }
 
 export default function BlogCard({ post, featured = false }: BlogCardProps) {
-  const fallbackImg = '/images/villa/villa_1789991329_799.webp';
+  const fallbackImg = '/images/villa/serenata_01.webp';
   const imageUrl = post.cover_image
     ? resolveMediaUrl(post.cover_image)
     : fallbackImg;
