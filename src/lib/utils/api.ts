@@ -30,7 +30,7 @@ export function getBackendBaseUrl(): string {
 
 const FRONTEND_BASE_PATH = (
   process.env.NODE_ENV === 'production'
-    ? (process.env.NEXT_PUBLIC_BASE_PATH || '/villa')
+    ? (process.env.NEXT_PUBLIC_BASE_PATH ?? '')
     : ''
 ).replace(/\/+$/, '');
 
