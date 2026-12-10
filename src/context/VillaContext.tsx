@@ -124,7 +124,7 @@ const defaultVilla: VillaProfileData = {
   area_sqm: 450,
   checkin_time: '14:00',
   checkout_time: '12:00',
-  cover_image_url: resolveMediaUrl('/uploads/villa/villa_1789991329_799.webp'),
+  cover_image_url: resolveMediaUrl('/images/villa/villa_1789991329_799.webp'),
   policies: '- Check-in pukul 14:00 WIB & Check-out maksimal pukul 12:00 WIB.\n- Kapasitas maksimal 25 orang termasuk anak-anak.\n- Menerima rombongan keluarga/kantor/lembaga/arisan/reuni keluarga/pertemuan keagamaan. Tidak menerima tamu pasangan non-mahram.\n- Dilarang membawa alkohol, narkoba, hewan peliharaan, serta makanan non-halal (denda Rp 15.000.000).',
   allow_guest_selection: true,
   payment_expiry_hours: 24,
@@ -138,6 +138,33 @@ const defaultVilla: VillaProfileData = {
     'Setelah pilih tanggal tersedia, isi form pemesanan dan lakukan pembayaran DP IDR 1.000.000 / malam.\nTransfer pembayaran HANYA ke rekening BCA 6630616822 a.n. Dewi Pertimah.\nPelunasan paling lambat H-3 tanggal kedatangan.\nInfo ketersediaan & pemesanan: 0813-8266-7801 (Dewi).',
 };
 
+const defaultImages: VillaImageItem[] = [
+  { id: 1, url: '/images/villa/villa_1789991329_799.webp', caption: 'Kolam Renang', category: 'exterior' },
+  { id: 2, url: '/images/villa/villa_1789992098_717.webp', caption: 'Ruang Tamu 1', category: 'interior' },
+  { id: 3, url: '/images/villa/villa_1789992135_356.webp', caption: 'Ruang Tamu 2', category: 'interior' },
+  { id: 4, url: '/images/villa/villa_1789992194_523.webp', caption: 'Ruang Tamu 3', category: 'interior' },
+  { id: 5, url: '/images/villa/villa_1789992242_299.webp', caption: 'Kamar Tidur #1', category: 'bedroom' },
+  { id: 6, url: '/images/villa/villa_1789992650_882.webp', caption: 'Kamar Tidur #2', category: 'bedroom' },
+  { id: 7, url: '/images/villa/villa_1789992673_738.webp', caption: 'Kamar Tidur #3', category: 'bedroom' },
+  { id: 8, url: '/images/villa/villa_1789992731_394.webp', caption: 'Kamar Tidur #4', category: 'bedroom' },
+  { id: 9, url: '/images/villa/villa_1789992814_628.webp', caption: 'Kolam Renang & Taman', category: 'exterior' },
+  { id: 10, url: '/images/villa/villa_1789992859_760.webp', caption: 'Area Outdoor & Kolam', category: 'exterior' },
+  { id: 11, url: '/images/villa/villa_1789992931_941.webp', caption: 'Mezanin 1', category: 'mezanin' },
+  { id: 12, url: '/images/villa/villa_1789993482_465.webp', caption: 'Mezanin 2', category: 'mezanin' },
+  { id: 13, url: '/images/villa/villa_1789993505_633.webp', caption: 'Mezanin 3', category: 'mezanin' },
+  { id: 14, url: '/images/villa/villa_1789993539_127.webp', caption: 'Area Bermain Anak 1', category: 'playing-group' },
+  { id: 15, url: '/images/villa/villa_1789993560_562.webp', caption: 'Area Bermain Anak 2', category: 'playing-group' },
+  { id: 16, url: '/images/villa/villa_1789993578_370.webp', caption: 'Area Bermain Anak 3', category: 'playing-group' },
+];
+
+const defaultGalleryCategories: GalleryCategoryItem[] = [
+  { code: 'exterior', name: 'Kolam Renang & Luar' },
+  { code: 'interior', name: 'Ruang Santai' },
+  { code: 'bedroom', name: 'Kamar Tidur' },
+  { code: 'mezanin', name: 'Mezanin' },
+  { code: 'playing-group', name: 'Area Bermain Anak' },
+];
+
 const defaultRateSeasons: RateSeasonItem[] = [
   { id: 1, name: 'Senin – Jumat & Minggu', price: 3800000, is_weekend: false },
   { id: 2, name: 'Sabtu & Hari Libur Nasional', price: 5800000, is_weekend: true },
@@ -146,11 +173,11 @@ const defaultRateSeasons: RateSeasonItem[] = [
 
 const VillaContext = createContext<VillaContextType>({
   villa: defaultVilla,
-  images: [],
+  images: defaultImages,
   facilities: [],
   bankAccounts: [],
   rateSeasons: defaultRateSeasons,
-  galleryCategories: [],
+  galleryCategories: defaultGalleryCategories,
   socialLinks: [],
   isLoading: false,
   refreshVilla: async () => {},
@@ -158,11 +185,11 @@ const VillaContext = createContext<VillaContextType>({
 
 export function VillaProvider({ children }: { children: ReactNode }) {
   const [villa, setVilla] = useState<VillaProfileData>(defaultVilla);
-  const [images, setImages] = useState<VillaImageItem[]>([]);
+  const [images, setImages] = useState<VillaImageItem[]>(defaultImages);
   const [facilities, setFacilities] = useState<FacilityItem[]>([]);
   const [bankAccounts, setBankAccounts] = useState<BankAccountItem[]>([]);
   const [rateSeasons, setRateSeasons] = useState<RateSeasonItem[]>(defaultRateSeasons);
-  const [galleryCategories, setGalleryCategories] = useState<GalleryCategoryItem[]>([]);
+  const [galleryCategories, setGalleryCategories] = useState<GalleryCategoryItem[]>(defaultGalleryCategories);
   const [socialLinks, setSocialLinks] = useState<SocialLinkItem[]>([]);
   const [isLoading, setIsLoading] = useState<boolean>(true);
 

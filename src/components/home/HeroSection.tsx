@@ -154,8 +154,11 @@ export default function HeroSection() {
       {/* Background Image + Archi Diagonal Geometric Facet Overlay */}
       <div className="absolute inset-0 z-0 overflow-hidden">
         <img
-          src={resolveMediaUrl(villa.cover_image_url, '/uploads/villa/villa_1789991329_799.webp')}
-          alt={`${villa.name || 'Villa Serenata'}`}
+          src={resolveMediaUrl(villa.cover_image_url, '/images/villa/villa_1789991329_799.webp')}
+          alt={`${villa.name || 'Serenata Villa'}`}
+          onError={(e) => {
+            e.currentTarget.src = '/images/villa/villa_1789991329_799.webp';
+          }}
           className="w-full h-full object-cover object-center scale-105"
         />
         <div className="absolute inset-0 bg-gradient-to-b from-[#111214]/70 via-[#111214]/55 to-[#18191B]/95" />

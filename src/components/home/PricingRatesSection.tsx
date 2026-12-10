@@ -87,7 +87,7 @@ export default function PricingRatesSection() {
     }
   };
 
-  const previewPhoto = images[0]?.url || villa.cover_image_url || '/uploads/villa/villa_1789991329_799.webp';
+  const previewPhoto = images[0]?.url || villa.cover_image_url || '/images/villa/villa_1789991329_799.webp';
 
   return (
     <>

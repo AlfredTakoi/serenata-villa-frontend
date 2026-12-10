@@ -53,8 +53,8 @@ export default function GallerySection({ images }: { images?: ImageItem[] }) {
 
   const fallbackSerenata: ImageItem[] = [
     {
-      url: villa.cover_image_url || '/uploads/villa/villa_1789991329_799.webp',
-      caption: villa.name || 'Villa Serenata',
+      url: '/images/villa/villa_1789991329_799.webp',
+      caption: villa.name || 'Serenata Villa',
       category: 'exterior',
     },
   ];
@@ -90,7 +90,7 @@ export default function GallerySection({ images }: { images?: ImageItem[] }) {
     return catCode;
   };
 
-  const bannerBg = displayImages[1]?.url || displayImages[0]?.url || villa.cover_image_url || '/uploads/villa/villa_1789991329_799.webp';
+  const bannerBg = displayImages[1]?.url || displayImages[0]?.url || '/images/villa/villa_1789991329_799.webp';
 
   return (
     <>
