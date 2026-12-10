@@ -1315,9 +1315,9 @@ function BookingPaymentContent() {
 
 export default function BookingPage() {
   return (
-    <main className="min-h-screen bg-sand-50 pt-20">
+    <main className="booking-page min-h-screen bg-[#18191B] text-[#E5E7EB] pt-20">
       <Navbar />
-      <Suspense fallback={<div className="text-center py-20 text-muted">Memuat data pembayaran...</div>}>
+      <Suspense fallback={<div className="text-center py-20 text-white/60">Memuat data pembayaran...</div>}>
         <BookingPaymentContent />
       </Suspense>
       <Footer />

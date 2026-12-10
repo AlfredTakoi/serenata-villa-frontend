@@ -288,7 +288,7 @@ export default function CheckBookingPage() {
   };
 
   return (
-    <main className="min-h-screen bg-sand-50 pt-24 pb-20">
+    <main className="check-booking-page min-h-screen bg-[#18191B] text-[#E5E7EB] pt-24 pb-20">
       <Navbar />
 
       <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">

@@ -243,3 +243,298 @@
   font-weight: 700 !important;
   color: #0f172a !important;
 }
+
+/* Booking flow uses the same dark architectural language as the public homepage. */
+.booking-page {
+  position: relative;
+  isolation: isolate;
+  background:
+    linear-gradient(135deg, rgba(191, 145, 86, 0.035), transparent 32%),
+    #18191B;
+}
+
+.booking-page::before {
+  content: '';
+  position: absolute;
+  inset: 5rem 0 auto;
+  height: 26rem;
+  z-index: -1;
+  pointer-events: none;
+  background: linear-gradient(115deg, rgba(255, 255, 255, 0.035), transparent 42%);
+  clip-path: polygon(0 0, 38% 0, 20% 100%, 0 100%);
+}
+
+.booking-page .bg-white,
+.booking-page .bg-sand-50,
+.booking-page .bg-sand-100 {
+  background-color: #202225 !important;
+}
+
+.booking-page .bg-gold-50,
+.booking-page .bg-gold-100 {
+  background-color: rgba(191, 145, 86, 0.12) !important;
+}
+
+.booking-page .bg-gold-200 {
+  background-color: rgba(191, 145, 86, 0.2) !important;
+}
+
+.booking-page .bg-emerald-50,
+.booking-page .bg-emerald-100 {
+  background-color: rgba(16, 185, 129, 0.12) !important;
+}
+
+.booking-page .bg-red-50,
+.booking-page .bg-red-100,
+.booking-page .bg-red-200 {
+  background-color: rgba(239, 68, 68, 0.12) !important;
+}
+
+.booking-page .bg-amber-100 {
+  background-color: rgba(245, 158, 11, 0.14) !important;
+}
+
+.booking-page .bg-gray-200 {
+  background-color: rgba(156, 163, 175, 0.14) !important;
+}
+
+.booking-page .border-sand-200,
+.booking-page .border-sand-300,
+.booking-page .border-emerald-200,
+.booking-page .border-emerald-300,
+.booking-page .border-red-200,
+.booking-page .border-gold-200 {
+  border-color: #2A2D32 !important;
+}
+
+.booking-page .text-charcoal-950,
+.booking-page .text-charcoal-900,
+.booking-page .text-charcoal-800,
+.booking-page .text-charcoal-700,
+.booking-page .text-charcoal-600,
+.booking-page .text-gray-700,
+.booking-page .text-gray-600,
+.booking-page .text-gray-500 {
+  color: #E5E7EB !important;
+}
+
+.booking-page .text-charcoal-800\/60,
+.booking-page .text-charcoal-800\/70,
+.booking-page .text-charcoal-800\/80,
+.booking-page .text-emerald-800\/80,
+.booking-page .text-red-800\/80 {
+  color: rgba(229, 231, 235, 0.65) !important;
+}
+
+.booking-page .text-gold-600,
+.booking-page .text-gold-700,
+.booking-page .text-gold-800\/90,
+.booking-page .text-gold-900 {
+  color: #BF9156 !important;
+}
+
+.booking-page .text-emerald-700,
+.booking-page .text-emerald-900,
+.booking-page .text-red-700,
+.booking-page .text-red-950,
+.booking-page .text-amber-700,
+.booking-page .text-amber-800 {
+  color: #E5E7EB !important;
+}
+
+.booking-page .bg-gold-500,
+.booking-page .bg-gold-600 {
+  background-color: #BF9156 !important;
+}
+
+.booking-page .hover\:bg-gold-700:hover,
+.booking-page .hover\:bg-gold-100:hover {
+  background-color: #9A6F3B !important;
+}
+
+.booking-page .rounded-3xl,
+.booking-page .rounded-2xl,
+.booking-page .rounded-xl,
+.booking-page .rounded-lg,
+.booking-page button.rounded-full,
+.booking-page a.rounded-full {
+  border-radius: 0 !important;
+}
+
+.booking-page input,
+.booking-page select {
+  color-scheme: dark;
+}
+
+.booking-page input::placeholder {
+  color: rgba(229, 231, 235, 0.42);
+}
+
+.booking-page input[type='file']::file-selector-button {
+  border-radius: 0;
+}
+
+/* Booking modal: keep the calendar and confirmation state in the homepage theme too. */
+.booking-modal .bg-white,
+.booking-modal .bg-sand-50,
+.booking-modal .bg-sand-100 {
+  background-color: #202225 !important;
+}
+
+.booking-modal .bg-gray-50 {
+  background-color: #111214 !important;
+}
+
+.booking-modal .bg-amber-50 {
+  background-color: rgba(245, 158, 11, 0.12) !important;
+}
+
+.booking-modal .border-gray-100,
+.booking-modal .border-gray-200,
+.booking-modal .border-gray-300,
+.booking-modal .border-sand-300 {
+  border-color: #2A2D32 !important;
+}
+
+.booking-modal .text-charcoal-900,
+.booking-modal .text-charcoal-800,
+.booking-modal .text-gray-500,
+.booking-modal .text-gray-600 {
+  color: #E5E7EB !important;
+}
+
+.booking-modal .text-charcoal-800\/60,
+.booking-modal .text-charcoal-800\/70,
+.booking-modal .text-charcoal-800\/75 {
+  color: rgba(229, 231, 235, 0.65) !important;
+}
+
+.booking-modal .text-amber-900,
+.booking-modal .text-amber-800 {
+  color: #FDE68A !important;
+}
+
+.booking-modal .rounded-3xl,
+.booking-modal .rounded-2xl,
+.booking-modal .rounded-xl,
+.booking-modal .rounded-lg,
+.booking-modal button.rounded-full {
+  border-radius: 0 !important;
+}
+
+/* Status page follows the same dark canvas, bronze accent and crisp panels. */
+.check-booking-page {
+  position: relative;
+  isolation: isolate;
+  background:
+    linear-gradient(135deg, rgba(191, 145, 86, 0.035), transparent 32%),
+    #18191B;
+}
+
+.check-booking-page::before {
+  content: '';
+  position: absolute;
+  inset: 5rem 0 auto;
+  height: 25rem;
+  z-index: -1;
+  pointer-events: none;
+  background: linear-gradient(115deg, rgba(255, 255, 255, 0.035), transparent 42%);
+  clip-path: polygon(0 0, 38% 0, 20% 100%, 0 100%);
+}
+
+.check-booking-page .bg-white,
+.check-booking-page .bg-sand-50,
+.check-booking-page .bg-sand-100 {
+  background-color: #202225 !important;
+}
+
+.check-booking-page .bg-emerald-50,
+.check-booking-page .bg-emerald-100 {
+  background-color: rgba(16, 185, 129, 0.12) !important;
+}
+
+.check-booking-page .bg-amber-50,
+.check-booking-page .bg-amber-100 {
+  background-color: rgba(245, 158, 11, 0.12) !important;
+}
+
+.check-booking-page .bg-red-50,
+.check-booking-page .bg-rose-50,
+.check-booking-page .bg-sky-50,
+.check-booking-page .bg-slate-100,
+.check-booking-page .bg-gray-100 {
+  background-color: rgba(255, 255, 255, 0.06) !important;
+}
+
+.check-booking-page .bg-sky-100,
+.check-booking-page .bg-rose-100 {
+  background-color: rgba(56, 189, 248, 0.12) !important;
+}
+
+.check-booking-page .border-sand-200,
+.check-booking-page .border-sand-300,
+.check-booking-page .border-emerald-200,
+.check-booking-page .border-emerald-300,
+.check-booking-page .border-amber-200,
+.check-booking-page .border-red-200,
+.check-booking-page .border-rose-200,
+.check-booking-page .border-sky-200 {
+  border-color: #2A2D32 !important;
+}
+
+.check-booking-page .text-charcoal-900,
+.check-booking-page .text-charcoal-800,
+.check-booking-page .text-charcoal-700,
+.check-booking-page .text-gray-800,
+.check-booking-page .text-slate-700,
+.check-booking-page .text-success {
+  color: #E5E7EB !important;
+}
+
+.check-booking-page .text-charcoal-800\/40,
+.check-booking-page .text-charcoal-800\/60,
+.check-booking-page .text-charcoal-800\/70,
+.check-booking-page .text-charcoal-800\/80 {
+  color: rgba(229, 231, 235, 0.65) !important;
+}
+
+.check-booking-page .text-gold-600,
+.check-booking-page .text-gold-700,
+.check-booking-page .text-gold-900 {
+  color: #BF9156 !important;
+}
+
+.check-booking-page .text-sky-700,
+.check-booking-page .text-sky-800,
+.check-booking-page .text-sky-900,
+.check-booking-page .text-rose-700,
+.check-booking-page .text-rose-800,
+.check-booking-page .text-rose-900 {
+  color: #BAE6FD !important;
+}
+
+.check-booking-page .text-emerald-700,
+.check-booking-page .text-emerald-800,
+.check-booking-page .text-emerald-900,
+.check-booking-page .text-amber-800,
+.check-booking-page .text-amber-900,
+.check-booking-page .text-red-700,
+.check-booking-page .text-red-800 {
+  color: #E5E7EB !important;
+}
+
+.check-booking-page .rounded-3xl,
+.check-booking-page .rounded-2xl,
+.check-booking-page .rounded-xl,
+.check-booking-page button.rounded-full,
+.check-booking-page a.rounded-full {
+  border-radius: 0 !important;
+}
+
+.check-booking-page input {
+  color-scheme: dark;
+}
+
+.check-booking-page input::placeholder {
+  color: rgba(229, 231, 235, 0.42);
+}

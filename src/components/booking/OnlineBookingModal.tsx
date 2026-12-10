@@ -581,38 +581,38 @@ export default function OnlineBookingModal({
 
   return (
     <div
-      className={`fixed inset-0 z-[100] flex items-center justify-center p-2 sm:p-4 md:p-6 bg-black/80 backdrop-blur-md overflow-y-auto lg:overflow-hidden transition-opacity duration-300 ease-out ${
+      className={`booking-modal fixed inset-0 z-[100] flex items-center justify-center p-2 sm:p-4 md:p-6 bg-black/80 backdrop-blur-md overflow-y-auto lg:overflow-hidden transition-opacity duration-300 ease-out ${
         isAnimating ? 'opacity-100' : 'opacity-0 pointer-events-none'
       }`}
       onClick={triggerClose}
     >
       {/* Outer Modal Box with Scale & Fade Animation */}
       <div
-        className={`relative w-full max-w-7xl 2xl:max-w-[1420px] h-[92vh] max-h-[94vh] lg:h-[90vh] lg:max-h-[850px] bg-white rounded-2xl sm:rounded-3xl shadow-2xl overflow-hidden border border-white/20 flex flex-col lg:flex-row my-auto transition-all duration-300 ease-out transform ${
+        className={`relative w-full max-w-7xl 2xl:max-w-[1420px] h-[92vh] max-h-[94vh] lg:h-[90vh] lg:max-h-[850px] bg-[#18191B] rounded-none shadow-2xl overflow-hidden border border-white/20 flex flex-col lg:flex-row my-auto transition-all duration-300 ease-out transform ${
           isAnimating ? 'opacity-100 scale-100 translate-y-0' : 'opacity-0 scale-95 translate-y-4'
         }`}
         onClick={(e) => e.stopPropagation()}
       >
         {bookingSuccessCode ? (
-          <div className="w-full h-full flex flex-col items-center justify-center p-6 sm:p-12 text-center bg-white overflow-y-auto">
+          <div className="w-full h-full flex flex-col items-center justify-center p-6 sm:p-12 text-center bg-[#18191B] overflow-y-auto">
             <div className="w-20 h-20 rounded-full bg-emerald-100 text-emerald-600 flex items-center justify-center mx-auto mb-5 shadow-sm border border-emerald-300 animate-in zoom-in duration-300">
               <CheckCircle2 className="w-10 h-10" />
             </div>
             <span className="text-xs font-bold uppercase tracking-[0.2em] text-emerald-700 bg-emerald-100 px-3.5 py-1.5 rounded-full mb-3">
               ✓ Reservasi Berhasil Dibuat
             </span>
-            <h2 className="font-serif text-2xl sm:text-3xl font-bold text-charcoal-900 mb-2">
+            <h2 className="font-serif text-2xl sm:text-3xl font-bold text-white mb-2">
               Pemesanan Anda Berhasil!
             </h2>
-            <p className="text-xs sm:text-sm text-charcoal-800/75 max-w-md mx-auto mb-6 leading-relaxed">
+            <p className="text-xs sm:text-sm text-white/70 max-w-md mx-auto mb-6 leading-relaxed">
               Terima kasih telah memesan di <strong>{villa.name || 'Villa Serenata'}</strong>. Rincian reservasi dan tagihan telah dicatat di sistem serta dikirimkan otomatis ke WhatsApp &amp; Email Anda.
             </p>
-            <div className="p-4 sm:p-5 bg-sand-50 rounded-2xl border border-sand-300 max-w-sm w-full mx-auto mb-5 shadow-sm">
-              <div className="text-[11px] text-charcoal-800/60 uppercase tracking-wider font-semibold mb-1">
+            <div className="p-4 sm:p-5 bg-white/5 rounded-none border border-white/10 max-w-sm w-full mx-auto mb-5 shadow-sm">
+              <div className="text-[11px] text-white/50 uppercase tracking-wider font-semibold mb-1">
                 KODE RESERVASI ANDA
               </div>
               <div className="flex items-center justify-center gap-3">
-                <span className="font-mono text-xl sm:text-2xl font-bold text-gold-700 tracking-wider">
+                <span className="font-mono text-xl sm:text-2xl font-bold text-gold-400 tracking-wider">
                   {bookingSuccessCode}
                 </span>
                 <button
@@ -622,7 +622,7 @@ export default function OnlineBookingModal({
                     setIsCopiedCode(true);
                     setTimeout(() => setIsCopiedCode(false), 2000);
                   }}
-                  className="inline-flex items-center gap-1 text-xs px-2.5 py-1.5 rounded-lg bg-gold-100 hover:bg-gold-200 text-gold-800 font-bold transition-colors"
+                  className="inline-flex items-center gap-1 text-xs px-2.5 py-1.5 rounded-none bg-gold-500/15 hover:bg-gold-500/25 text-gold-300 font-bold transition-colors"
                 >
                   {isCopiedCode ? (
                     <>
@@ -638,10 +638,10 @@ export default function OnlineBookingModal({
                 </button>
               </div>
             </div>
-            <div className="text-xs text-charcoal-800/60 mb-6 flex items-center justify-center gap-1.5">
+            <div className="text-xs text-white/50 mb-6 flex items-center justify-center gap-1.5">
               <Clock className="w-3.5 h-3.5 text-gold-600" />
               <span>
-                Mengalihkan ke halaman pembayaran dalam <strong className="text-charcoal-900 font-bold">{countdownRedirect} detik</strong>...
+                Mengalihkan ke halaman pembayaran dalam <strong className="text-white font-bold">{countdownRedirect} detik</strong>...
               </span>
             </div>
             <div className="flex flex-col sm:flex-row items-center justify-center gap-3 w-full max-w-sm">
@@ -654,7 +654,7 @@ export default function OnlineBookingModal({
                     : `/booking?code=${encodeURIComponent(bookingSuccessCode || '')}`;
                   router.push(targetUrl);
                 }}
-                className="w-full py-3.5 px-6 rounded-xl font-bold text-xs uppercase tracking-wider bg-gold-600 hover:bg-gold-700 text-white shadow-md transition-all flex items-center justify-center gap-2 group"
+                className="w-full py-3.5 px-6 rounded-none font-bold text-xs uppercase tracking-wider bg-[#BF9156] hover:bg-[#9A6F3B] text-white shadow-md transition-all flex items-center justify-center gap-2 group"
               >
                 <span>Lanjut ke Upload Pembayaran</span>
                 <ArrowRight className="w-4 h-4 group-hover:translate-x-0.5 transition-transform" />
@@ -711,7 +711,7 @@ export default function OnlineBookingModal({
 
         {/* ================= LEFT SECTION: DUA BULAN KALENDER ================= */}
         <div
-          className={`flex-1 bg-white text-charcoal-900 flex-col justify-between h-full relative overflow-hidden ${
+          className={`flex-1 bg-[#18191B] text-white flex-col justify-between h-full relative overflow-hidden ${
             mobileTab === 'calendar' ? 'flex' : 'hidden lg:flex'
           }`}
         >
@@ -830,7 +830,7 @@ export default function OnlineBookingModal({
           </div>
 
           {/* Sticky Mobile Prompt / Action Bar when on Calendar Tab */}
-          <div className="lg:hidden p-3 bg-white border-t border-gray-200 flex-shrink-0 z-20 shadow-lg">
+           <div className="lg:hidden p-3 bg-[#18191B] border-t border-white/10 flex-shrink-0 z-20 shadow-lg">
             {checkIn && checkOut ? (
               <div className="p-3 bg-charcoal-950 text-white rounded-xl flex items-center justify-between gap-3 shadow-lg border border-gold-500/40">
                 <div className="min-w-0">
@@ -1537,18 +1537,18 @@ function MonthBlock({
 
           // Card visual styling
           let cellStyle =
-            'bg-white border border-gray-200 text-charcoal-900 hover:border-gold-500 hover:shadow-md cursor-pointer';
+            'bg-[#202225] border border-white/10 text-white hover:border-gold-400 hover:shadow-md cursor-pointer';
 
           if (isPast) {
-            cellStyle = 'bg-gray-50 border-gray-100 text-gray-300 opacity-40 cursor-not-allowed pointer-events-none';
+            cellStyle = 'bg-[#111214] border-white/5 text-white/25 opacity-40 cursor-not-allowed pointer-events-none';
           } else if (isBlocked) {
-            cellStyle = 'bg-red-50/40 border-red-200/60 text-gray-400 cursor-not-allowed';
+            cellStyle = 'bg-red-500/10 border-red-500/30 text-red-300 cursor-not-allowed';
           } else if (isCheckIn || isCheckOut) {
-            cellStyle = 'bg-charcoal-950 border-charcoal-950 text-white font-bold shadow-lg ring-2 ring-gold-400 z-10';
+            cellStyle = 'bg-[#111214] border-gold-400 text-white font-bold shadow-lg ring-2 ring-gold-400 z-10';
           } else if (isInRange) {
-            cellStyle = 'bg-gold-100/90 border-gold-300 text-charcoal-950 font-medium';
+            cellStyle = 'bg-gold-500/20 border-gold-400 text-white font-medium';
           } else if (isHoveredRange) {
-            cellStyle = 'bg-gold-50 border-gold-300 text-charcoal-900';
+            cellStyle = 'bg-gold-500/10 border-gold-400 text-white';
           }
 
           // Tooltip title for blocked dates
@@ -1584,7 +1584,7 @@ function MonthBlock({
                       ? 'text-gold-400 font-extrabold'
                       : isBlocked
                       ? 'text-gray-400 font-semibold'
-                      : 'font-bold text-charcoal-900'
+                      : 'font-bold text-white'
                   }`}
                 >
                   {String(dayNumber).padStart(2, '0')}
